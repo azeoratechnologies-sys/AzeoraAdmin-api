@@ -13,10 +13,17 @@ const app = express();
 const PORT = process.env.PORT || 4029;
 
 // Middleware
-app.use(helmet());
 app.use(cors());
 app.use(morgan('dev'));
 app.use(express.json());
+
+// Helmet: disable CSP for /api-docs so Swagger UI loads correctly
+app.use((req, res, next) => {
+  if (req.path.startsWith('/api-docs')) {
+    return next(); // Skip helmet for Swagger UI
+  }
+  helmet()(req, res, next);
+});
 
 // Documentation
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
