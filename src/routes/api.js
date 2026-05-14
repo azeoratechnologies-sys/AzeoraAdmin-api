@@ -294,4 +294,9 @@ const suggestionController = require('../controllers/suggestionController');
 router.get('/suggestions', suggestionController.getAllSuggestions);
 router.post('/suggestions/:id/reply', suggestionController.replyToSuggestion);
 
+// Clients Usage
+const clientController = require('../controllers/clientController');
+router.post('/clients/:id/last-usage', clientController.updateLastUsage);
+router.get('/admin/clients-usage', clientController.getAllClientsUsage);
+
 module.exports = router;

@@ -296,6 +296,7 @@ $$ LANGUAGE plpgsql;
 -- Ensure clients table has required mobile-app fields
 ALTER TABLE public.clients ADD COLUMN IF NOT EXISTS referral_code TEXT;
 ALTER TABLE public.clients ADD COLUMN IF NOT EXISTS device_id TEXT;
+ALTER TABLE public.clients ADD COLUMN IF NOT EXISTS last_usage TIMESTAMP WITH TIME ZONE;
 
 -- E. Register Client (Updated for Mobile App & Device Tracking)
 -- Parameter order: p_address, p_business_name, p_country, p_device_id, p_email, p_gst_tax_number, p_mobile_no, p_password_hash, p_referral_code, p_store_name, p_username, p_business_type
