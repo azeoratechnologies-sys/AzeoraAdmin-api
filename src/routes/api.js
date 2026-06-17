@@ -289,6 +289,11 @@ router.post('/payments/config', paymentController.savePaymentConfig);
 router.post('/payments/phonepe/initiate', paymentController.initiatePhonePePayment);
 router.get('/payments/phonepe/status/:transactionId', paymentController.verifyPhonePeStatus);
 
+// System Config / Support Configuration
+const configController = require('../controllers/configController');
+router.get('/config/support', configController.getSupportConfig);
+router.post('/config/support', configController.saveSupportConfig);
+
 // Suggestions
 const suggestionController = require('../controllers/suggestionController');
 router.get('/suggestions', suggestionController.getAllSuggestions);
