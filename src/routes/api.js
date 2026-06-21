@@ -294,6 +294,12 @@ const configController = require('../controllers/configController');
 router.get('/config/support', configController.getSupportConfig);
 router.post('/config/support', configController.saveSupportConfig);
 
+// App Versions Configuration
+const appVersionController = require('../controllers/appVersionController');
+router.get('/config/versions', appVersionController.getAppVersions);
+router.get('/config/versions/:platform', appVersionController.getAppVersionByPlatform);
+router.post('/config/versions', appVersionController.saveAppVersion);
+
 // Suggestions
 const suggestionController = require('../controllers/suggestionController');
 router.get('/suggestions', suggestionController.getAllSuggestions);
