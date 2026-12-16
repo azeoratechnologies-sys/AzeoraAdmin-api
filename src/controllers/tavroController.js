@@ -1,6 +1,5 @@
 const fs = require('fs');
 const path = require('path');
-const nodemailer = require('nodemailer');
 const supabase = require('../config/supabase');
 
 const DATA_DIR = path.join(process.cwd(), 'data');
@@ -504,6 +503,14 @@ async function sendPaymentReceiptEmail({
     console.log(
       `[TAVRO MAIL] SMTP_USER/SMTP_PASS not set. Skipping email to ${toEmail || 'azeoratechnologies@gmail.com'} for payment ${paymentId}`
     );
+    return false;
+  }
+
+  let nodemailer;
+  try {
+    nodemailer = require('nodemailer');
+  } catch {
+    console.log('[TAVRO MAIL] nodemailer not installed; skipping email.');
     return false;
   }
 
