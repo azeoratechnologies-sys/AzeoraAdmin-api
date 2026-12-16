@@ -310,4 +310,17 @@ const clientController = require('../controllers/clientController');
 router.post('/clients/:id/last-usage', clientController.updateLastUsage);
 router.get('/admin/clients-usage', clientController.getAllClientsUsage);
 
+// TAVRO Product Entity (Digital Business Card)
+const tavroController = require('../controllers/tavroController');
+router.get('/tavro/plans', tavroController.getPlans);
+router.post('/tavro/plans', tavroController.createPlan);
+router.patch('/tavro/plans/:id', tavroController.updatePlan);
+router.delete('/tavro/plans/:id', tavroController.deletePlan);
+router.get('/tavro/subscriptions', tavroController.getSubscriptions);
+router.post('/tavro/register', tavroController.registerOrUpdateCustomer);
+router.get('/tavro/subscription-status', tavroController.getSubscriptionStatus);
+router.get('/tavro/dashboard', tavroController.getDashboard);
+router.get('/tavro/payment-config', tavroController.getPaymentConfig);
+router.post('/tavro/payment-success', tavroController.confirmRazorpayPayment);
+
 module.exports = router;
